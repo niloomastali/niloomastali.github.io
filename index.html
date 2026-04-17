@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niloofar Mastali — ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #ff6b9d;
+  --yellow: #ffd93d;
+  --cyan: #6bcbff;
+  --green: #6bffb8;
+  --purple: #c77dff;
+  --orange: #ff9a3c;
+  --bg: #0d0d0d;
+  --card: #161616;
+  --text: #f0f0f0;
+  --muted: #888;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+  width:12px;height:12px;
+  background:var(--pink);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.15s ease;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:2px solid var(--pink);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9998;
+  transition:all 0.08s ease;
+  mix-blend-mode:difference;
+  opacity:0.6;
+}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:0.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;padding:20px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:900;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--text);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 40px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(255,107,157,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 30%, rgba(199,125,255,0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 60% 80%, rgba(107,203,255,0.08) 0%, transparent 70%);
+  animation:bgPulse 8s ease-in-out infinite alternate;
+}
+@keyframes bgPulse{
+  from{opacity:0.7}to{opacity:1}
+}
+.hero-content{max-width:1100px;margin:0 auto;position:relative;z-index:2;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,107,157,0.1);
+  border:1px solid rgba(255,107,157,0.3);
+  padding:6px 16px;border-radius:100px;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:32px;
+  animation:fadeUp 0.8s ease both;
+}
+.hero-tag span{width:6px;height:6px;background:var(--pink);border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+h1.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,8vw,100px);
+  line-height:1;font-weight:900;
+  margin-bottom:24px;
+  animation:fadeUp 0.9s ease both;
+}
+.gradient-text{
+  background:linear-gradient(135deg,var(--pink) 0%,var(--purple) 40%,var(--cyan) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:200%;
+  animation:gradientShift 4s ease infinite alternate;
+}
+@keyframes gradientShift{from{background-position:0%}to{background-position:100%}}
+
+.hero-sub{
+  font-size:18px;color:var(--muted);line-height:1.7;
+  max-width:560px;margin-bottom:48px;
+  animation:fadeUp 1s ease both;
+}
+.hero-sub strong{color:var(--text);}
+
+.hero-btns{
+  display:flex;gap:16px;flex-wrap:wrap;
+  animation:fadeUp 1.1s ease both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;border:none;padding:14px 32px;
+  border-radius:100px;font-size:14px;font-weight:600;
+  cursor:none;text-decoration:none;
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:inline-block;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,107,157,0.4);}
+.btn-secondary{
+  background:transparent;color:var(--text);
+  border:1px solid rgba(255,255,255,0.2);
+  padding:14px 32px;border-radius:100px;
+  font-size:14px;font-weight:600;cursor:none;
+  text-decoration:none;display:inline-block;
+  transition:all 0.2s;
+}
+.btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);}
+
+.hero-stats{
+  display:flex;gap:48px;margin-top:64px;
+  animation:fadeUp 1.2s ease both;
+}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:42px;font-weight:900;
+  background:linear-gradient(135deg,var(--yellow),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+
+/* FLOATING SHAPES */
+.shape{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:float 6s ease-in-out infinite;}
+.shape-1{width:300px;height:300px;background:rgba(255,107,157,0.08);top:10%;right:5%;animation-delay:0s;}
+.shape-2{width:200px;height:200px;background:rgba(107,203,255,0.06);bottom:20%;right:20%;animation-delay:2s;}
+.shape-3{width:150px;height:150px;background:rgba(199,125,255,0.08);top:60%;left:5%;animation-delay:4s;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{padding:100px 40px;position:relative;z-index:2;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-tag{
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:16px;font-weight:600;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,56px);font-weight:900;
+  margin-bottom:48px;line-height:1.1;
+}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-text p{
+  font-size:16px;line-height:1.9;color:var(--muted);margin-bottom:20px;
+}
+.about-text p strong{color:var(--text);}
+.about-cards{display:flex;flex-direction:column;gap:16px;}
+.about-card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;padding:20px 24px;
+  display:flex;align-items:center;gap:16px;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.about-card:hover{border-color:var(--pink);transform:translateX(8px);}
+.about-card-icon{font-size:28px;}
+.about-card-title{font-size:14px;font-weight:600;margin-bottom:2px;}
+.about-card-sub{font-size:12px;color:var(--muted);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.skill-card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.06);
+  border-radius:20px;padding:28px;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;inset:0;
+  opacity:0;transition:opacity 0.3s;
+}
+.skill-card:nth-child(1)::before{background:linear-gradient(135deg,rgba(255,107,157,0.08),transparent);}
+.skill-card:nth-child(2)::before{background:linear-gradient(135deg,rgba(107,203,255,0.08),transparent);}
+.skill-card:nth-child(3)::before{background:linear-gradient(135deg,rgba(107,255,184,0.08),transparent);}
+.skill-card:nth-child(4)::before{background:linear-gradient(135deg,rgba(255,217,61,0.08),transparent);}
+.skill-card:nth-child(5)::before{background:linear-gradient(135deg,rgba(199,125,255,0.08),transparent);}
+.skill-card:nth-child(6)::before{background:linear-gradient(135deg,rgba(255,154,60,0.08),transparent);}
+.skill-card:hover::before{opacity:1;}
+.skill-card:hover{border-color:rgba(255,255,255,0.15);transform:translateY(-4px);}
+.skill-icon{font-size:32px;margin-bottom:16px;}
+.skill-title{font-size:15px;font-weight:700;margin-bottom:12px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-tag{
+  font-size:11px;padding:4px 10px;border-radius:100px;
+  font-weight:500;
+}
+.tag-pink{background:rgba(255,107,157,0.15);color:var(--pink);}
+.tag-cyan{background:rgba(107,203,255,0.15);color:var(--cyan);}
+.tag-green{background:rgba(107,255,184,0.15);color:var(--green);}
+.tag-yellow{background:rgba(255,217,61,0.15);color:var(--yellow);}
+.tag-purple{background:rgba(199,125,255,0.15);color:var(--purple);}
+.tag-orange{background:rgba(255,154,60,0.15);color:var(--orange);}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.project-card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.06);
+  border-radius:24px;padding:36px;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.project-card.featured{grid-column:1/-1;}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,0.12);}
+.project-number{
+  font-family:'Playfair Display',serif;
+  font-size:72px;font-weight:900;
+  position:absolute;top:-10px;right:24px;
+  opacity:0.06;line-height:1;
+}
+.project-emoji{font-size:36px;margin-bottom:20px;}
+.project-title{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:700;margin-bottom:8px;
+}
+.project-subtitle{font-size:13px;color:var(--pink);margin-bottom:16px;font-weight:600;letter-spacing:1px;}
+.project-desc{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px;}
+.project-result{
+  background:rgba(107,255,184,0.08);border:1px solid rgba(107,255,184,0.2);
+  border-radius:10px;padding:12px 16px;margin-bottom:20px;
+  font-size:13px;color:var(--green);font-weight:600;
+}
+.project-tech{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.project-link{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--cyan);text-decoration:none;font-size:13px;font-weight:600;
+  transition:gap 0.2s;
+}
+.project-link:hover{gap:12px;}
+
+/* EDUCATION */
+.edu-timeline{position:relative;padding-left:32px;}
+.edu-timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:linear-gradient(to bottom,var(--pink),var(--purple),var(--cyan));
+  border-radius:2px;
+}
+.edu-item{position:relative;margin-bottom:48px;}
+.edu-dot{
+  position:absolute;left:-39px;top:4px;
+  width:14px;height:14px;border-radius:50%;
+  border:2px solid var(--bg);
+}
+.edu-year{
+  font-size:12px;color:var(--muted);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:6px;font-weight:600;
+}
+.edu-degree{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;margin-bottom:4px;
+}
+.edu-school{font-size:14px;color:var(--muted);}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.cert-card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;padding:20px;
+  display:flex;align-items:flex-start;gap:14px;
+  transition:all 0.3s;
+}
+.cert-card:hover{border-color:var(--yellow);transform:translateY(-3px);}
+.cert-icon{font-size:24px;flex-shrink:0;}
+.cert-title{font-size:13px;font-weight:600;margin-bottom:4px;}
+.cert-org{font-size:11px;color:var(--yellow);font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+
+/* LANGUAGES */
+.lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.lang-card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;padding:24px;text-align:center;
+  transition:all 0.3s;
+}
+.lang-card:hover{transform:translateY(-4px);}
+.lang-flag{font-size:36px;margin-bottom:12px;}
+.lang-name{font-size:15px;font-weight:700;margin-bottom:8px;}
+.lang-level{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.lang-stars{display:flex;justify-content:center;gap:4px;}
+.star{width:8px;height:8px;border-radius:50%;}
+.star.filled{background:var(--yellow);}
+.star.empty{background:rgba(255,255,255,0.1);}
+
+/* EXPERIENCE */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.exp-card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.06);
+  border-radius:20px;padding:28px;transition:all 0.3s;
+}
+.exp-card:hover{border-color:var(--purple);transform:translateY(-4px);}
+.exp-period{
+  font-size:11px;color:var(--purple);letter-spacing:2px;
+  text-transform:uppercase;font-weight:600;margin-bottom:8px;
+}
+.exp-role{font-size:17px;font-weight:700;margin-bottom:4px;}
+.exp-company{font-size:13px;color:var(--muted);}
+
+/* CONTACT */
+.contact-box{
+  background:linear-gradient(135deg,rgba(255,107,157,0.08),rgba(199,125,255,0.08),rgba(107,203,255,0.08));
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:32px;padding:64px;text-align:center;
+}
+.contact-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,56px);font-weight:900;margin-bottom:16px;
+}
+.contact-sub{font-size:16px;color:var(--muted);margin-bottom:40px;}
+.contact-email{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;text-decoration:none;padding:16px 40px;
+  border-radius:100px;font-size:16px;font-weight:600;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.contact-email:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(255,107,157,0.4);}
+.contact-note{
+  margin-top:24px;font-size:13px;color:var(--muted);
+}
+.contact-note span{color:var(--green);font-weight:600;}
+
+/* FOOTER */
+footer{
+  padding:40px;text-align:center;
+  border-top:1px solid rgba(255,255,255,0.05);
+  font-size:13px;color:var(--muted);
+  position:relative;z-index:2;
+}
+footer span{color:var(--pink);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:16px 20px;}
+  .nav-links{display:none;}
+  .hero{padding:100px 20px 60px;}
+  .hero-stats{gap:24px;}
+  section{padding:60px 20px;}
+  .about-grid,.skills-grid,.projects-grid,.exp-grid{grid-template-columns:1fr;}
+  .certs-grid,.lang-grid{grid-template-columns:1fr 1fr;}
+  .project-card.featured{grid-column:auto;}
+  .contact-box{padding:40px 24px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NM</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span></span> Available for Internship · Vienna, Austria</div>
+    <h1 class="hero-title">
+      Niloofar<br>
+      <span class="gradient-text">Mastali</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>Machine Learning & Data Science Engineer</strong> with an M.Sc. in Computer Software Engineering. Passionate about building intelligent systems that solve real-world problems.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">87%</div>
+        <div class="stat-label">Best Model Accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-label">ML Algorithms</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner reveal">
+    <div class="section-tag">// About Me</div>
+    <div class="section-title">Who Am I?</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Machine Learning enthusiast</strong> based in Vienna, Austria, with a Master's degree in Computer Software Engineering specializing in ML & AI from Ale-Taha Institute, Tehran.</p>
+        <p>My thesis focused on <strong>Heart Disease Prediction</strong> using a hybrid approach combining 8 ML classification algorithms with Fuzzy Logic, achieving 87% accuracy.</p>
+        <p>After a career break to raise my children, I'm <strong>ready to fully re-enter the field</strong> I'm deeply passionate about. I bring strong motivation, adaptability, and fresh perspective to any team.</p>
+        <p>As a <strong>Swedish citizen with full work permit in Austria</strong>, I'm available without restrictions — and eligible for AMS-supported internships.</p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon">🎓</div>
+          <div>
+            <div class="about-card-title">M.Sc. Computer Software Engineering</div>
+            <div class="about-card-sub">ML & AI · Ale-Taha Institute · Tehran · 2022</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">📍</div>
+          <div>
+            <div class="about-card-title">Based in Vienna, Austria</div>
+            <div class="about-card-sub">Swedish citizen · Full work permit · AMS eligible</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔍</div>
+          <div>
+            <div class="about-card-title">Seeking ML/Data Science Internship</div>
+            <div class="about-card-sub">Open to opportunities in Austria & remote</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">❤️</div>
+          <div>
+            <div class="about-card-title">Passionate About Healthcare AI</div>
+            <div class="about-card-sub">Applying ML to improve medical diagnosis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:rgba(255,255,255,0.01);">
+  <div class="section-inner reveal">
+    <div class="section-tag">// Technical Skills</div>
+    <div class="section-title">What I Work With</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-pink">Python</span>
+          <span class="skill-tag tag-pink">MATLAB</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-title">ML Libraries</div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-cyan">Scikit-learn</span>
+          <span class="skill-tag tag-cyan">TensorFlow</span>
+          <span class="skill-tag tag-cyan">PySpark</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-title">Data Science</div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-green">Pandas</span>
+          <span class="skill-tag tag-green">NumPy</span>
+          <span class="skill-tag tag-green">EDA</span>
+          <span class="skill-tag tag-green">Feature Engineering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧠</div>
+        <div class="skill-title">ML Concepts</div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-yellow">Supervised Learning</span>
+          <span class="skill-tag tag-yellow">Unsupervised Learning</span>
+          <span class="skill-tag tag-yellow">Fuzzy Logic</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📈</div>
+        <div class="skill-title">Evaluation</div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-purple">ROC Curve</span>
+          <span class="skill-tag tag-purple">F1-Score</span>
+          <span class="skill-tag tag-purple">Confusion Matrix</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-title">Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag tag-orange">Google Colab</span>
+          <span class="skill-tag tag-orange">Jupyter Notebook</span>
+          <span class="skill-tag tag-orange">GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner reveal">
+    <div class="section-tag">// Projects</div>
+    <div class="section-title">My Work</div>
+    <div class="projects-grid">
+      <div class="project-card featured">
+        <div class="project-number">01</div>
+        <div class="project-emoji">❤️</div>
+        <div class="project-title">Heart Disease Prediction System</div>
+        <div class="project-subtitle">M.Sc. Thesis · 2024</div>
+        <p class="project-desc">A hybrid system combining 8 ML classification algorithms with Fuzzy Logic to predict heart disease. Trained on the UCI Heart Disease Dataset with comprehensive evaluation using confusion matrices, ROC curves, and classification reports.</p>
+        <div class="project-result">🏆 Best Result: Naïve Bayes — 87% Accuracy</div>
+        <div class="project-tech">
+          <span class="skill-tag tag-pink">Python</span>
+          <span class="skill-tag tag-cyan">Scikit-learn</span>
+          <span class="skill-tag tag-yellow">MATLAB</span>
+          <span class="skill-tag tag-purple">Fuzzy Logic</span>
+          <span class="skill-tag tag-green">Pandas</span>
+        </div>
+        <a href="https://github.com/niloomastali/Heart-Disease-Prediction" class="project-link" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-number">02</div>
+        <div class="project-emoji">📰</div>
+        <div class="project-title">Fake News Detection</div>
+        <div class="project-subtitle">Coursera Project</div>
+        <p class="project-desc">Built a text classification model using NLP techniques and ML classifiers to automatically detect fake news articles.</p>
+        <div class="project-tech">
+          <span class="skill-tag tag-pink">Python</span>
+          <span class="skill-tag tag-cyan">NLP</span>
+          <span class="skill-tag tag-green">Scikit-learn</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-number">03</div>
+        <div class="project-emoji">📊</div>
+        <div class="project-title">Customer Churn Analysis</div>
+        <div class="project-subtitle">Coursera Project</div>
+        <p class="project-desc">Analyzed customer churn patterns using big data tools, identifying key factors that influence customer retention decisions.</p>
+        <div class="project-tech">
+          <span class="skill-tag tag-orange">PySpark</span>
+          <span class="skill-tag tag-pink">Python</span>
+          <span class="skill-tag tag-cyan">Data Analysis</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-number">04</div>
+        <div class="project-emoji">🌐</div>
+        <div class="project-title">Web Scraping with GPT</div>
+        <div class="project-subtitle">Coursera Project</div>
+        <p class="project-desc">Built a web scraper that extracts news headlines and uses GPT to automatically translate them between languages.</p>
+        <div class="project-tech">
+          <span class="skill-tag tag-pink">Python</span>
+          <span class="skill-tag tag-purple">GPT API</span>
+          <span class="skill-tag tag-green">Web Scraping</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:rgba(255,255,255,0.01);">
+  <div class="section-inner reveal">
+    <div class="section-tag">// Education</div>
+    <div class="section-title">Academic Background</div>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <div class="edu-dot" style="background:var(--pink)"></div>
+        <div class="edu-year">2019 – 2022</div>
+        <div class="edu-degree">M.Sc. Computer Software Engineering (ML & AI)</div>
+        <div class="edu-school">Ale-Taha Institute · Tehran, Iran</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot" style="background:var(--purple)"></div>
+        <div class="edu-year">2016</div>
+        <div class="edu-degree">Java Certificate</div>
+        <div class="edu-school">Professional College · Gothenburg, Sweden</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot" style="background:var(--cyan)"></div>
+        <div class="edu-year">2009 – 2011</div>
+        <div class="edu-degree">M.Sc. Applied Chemistry</div>
+        <div class="edu-school">Azad University · Tehran, Iran</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot" style="background:var(--green)"></div>
+        <div class="edu-year">2006 – 2009</div>
+        <div class="edu-degree">B.Sc. Applied Chemistry</div>
+        <div class="edu-school">Azad University · Tehran, Iran</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner reveal">
+    <div class="section-tag">// Experience</div>
+    <div class="section-title">Work History</div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-period">2013 – 2014</div>
+        <div class="exp-role">Intern</div>
+        <div class="exp-company">AkzoNobel · Gothenburg, Sweden</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-period">2009 – 2013</div>
+        <div class="exp-role">Technical Manager</div>
+        <div class="exp-company">Kohan Pars Ara Co. · Tehran, Iran</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-period">2011 – 2012</div>
+        <div class="exp-role">Sales Engineer</div>
+        <div class="exp-company">Anko GmbH · Tehran, Iran</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section style="background:rgba(255,255,255,0.01);">
+  <div class="section-inner reveal">
+    <div class="section-tag">// Certifications</div>
+    <div class="section-title">Credentials</div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-title">Python for Data Science, AI & Development</div>
+          <div class="cert-org">IBM</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-title">Exploratory Data Analysis for ML</div>
+          <div class="cert-org">IBM</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-title">Machine Learning Introduction</div>
+          <div class="cert-org">IBM</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-title">Data Analysis with Python</div>
+          <div class="cert-org">IBM</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-title">Web Scraping with Python</div>
+          <div class="cert-org">Duke University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-tag">// Languages</div>
+    <div class="section-title">I Speak</div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <div class="lang-flag">🇮🇷</div>
+        <div class="lang-name">Persian</div>
+        <div class="lang-level">Native</div>
+        <div class="lang-stars">
+          <div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div>
+        </div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-flag">🇬🇧</div>
+        <div class="lang-name">English</div>
+        <div class="lang-level">Proficient</div>
+        <div class="lang-stars">
+          <div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div>
+        </div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-flag">🇸🇪</div>
+        <div class="lang-name">Swedish</div>
+        <div class="lang-level">Intermediate</div>
+        <div class="lang-stars">
+          <div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div><div class="star empty"></div>
+        </div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-flag">🇩🇪</div>
+        <div class="lang-name">German</div>
+        <div class="lang-level">Basic</div>
+        <div class="lang-stars">
+          <div class="star filled"></div><div class="star filled"></div><div class="star empty"></div><div class="star empty"></div><div class="star empty"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner reveal">
+    <div class="contact-box">
+      <div class="section-tag" style="justify-content:center;">// Contact</div>
+      <div class="contact-title">Let's Work <span class="gradient-text">Together</span></div>
+      <p class="contact-sub">I'm looking for ML/Data Science internship opportunities in Austria.<br>Feel free to reach out!</p>
+      <a href="mailto:niloofar2020@gmail.com" class="contact-email">
+        ✉️ niloofar2020@gmail.com
+      </a>
+      <p class="contact-note">
+        <span>✓ Available immediately</span> &nbsp;·&nbsp;
+        <span>✓ AMS-eligible internship</span> &nbsp;·&nbsp;
+        <span>✓ Full work permit in Austria</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & Built by <span>Niloofar Mastali</span> · Wien, Austria · 2024</p>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mouseX=0,mouseY=0,ringX=0,ringY=0;
+document.addEventListener('mousemove',e=>{
+  mouseX=e.clientX;mouseY=e.clientY;
+  cursor.style.transform=`translate(${mouseX-6}px,${mouseY-6}px)`;
+});
+function animateRing(){
+  ringX+=(mouseX-ringX)*0.12;
+  ringY+=(mouseY-ringY)*0.12;
+  ring.style.transform=`translate(${ringX-18}px,${ringY-18}px)`;
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
